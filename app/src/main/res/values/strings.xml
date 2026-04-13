@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Offline AI Translation Hub</string>
+    <string name="conversation_mode">Chế độ hội thoại</string>
+    <string name="summarize_mode">Tóm tắt hội thoại</string>
+    <string name="ocr_mode">Quét & dịch văn bản</string>
+    <string name="model_hub">Quản lý Model</string>
+    <string name="settings">Cài đặt</string>
+    <string name="start_recording">Bắt đầu ghi âm</string>
+    <string name="stop_recording">Dừng ghi âm</string>
+    <string name="downloading_model">Đang tải model...</string>
+    <string name="download_complete">Tải hoàn tất</string>
+    <string name="download_failed">Tải thất bại</string>
+    <string name="insufficient_storage">Không đủ bộ nhớ để tải model này</string>
+    <string name="insufficient_ram">Không đủ RAM để chạy model này</string>
+    <string name="model_loaded">Model đã được nạp</string>
+    <string name="model_unloaded">Model đã được giải phóng</string>
+    <string name="error_loading_model">Lỗi khi nạp model</string>
+    <string name="listening">Đang nghe...</string>
+    <string name="translating">Đang dịch...</string>
+    <string name="summarizing">Đang tóm tắt...</string>
+    <string name="processing">Đang xử lý...</string>
+    <string name="ready">Sẵn sàng</string>
+</resources>
