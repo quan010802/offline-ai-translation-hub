@@ -358,7 +358,7 @@ class HardwareProfiler private constructor(context: Context) {
     // UTILITIES
     // ========================================================================
     
-    private fun formatBytes(bytes: Long): String {
+    fun formatBytes(bytes: Long): String {
         return when {
             bytes >= 1024L * 1024 * 1024 -> String.format("%.2f GB", bytes / (1024.0 * 1024 * 1024))
             bytes >= 1024L * 1024 -> String.format("%.2f MB", bytes / (1024.0 * 1024))

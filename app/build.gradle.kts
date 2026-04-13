@@ -19,24 +19,11 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-
-        // Cấu hình NDK và CMake
-        externalNativeBuild {
-            cmake {
-                cppFlags += "-std=c++17"
-                arguments += "-DANDROID_STL=c++_shared"
-            }
-        }
-
-        // Chỉ build cho arm64-v8a (tối ưu cho thiết bị Android hiện đại)
-        ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
-        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -58,20 +45,10 @@ android {
 
     buildFeatures {
         compose = true
-        aidl = false
-        renderScript = false
-        shaders = false
     }
 
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.4"
-    }
-
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
-        }
     }
 
     packaging {
@@ -105,32 +82,9 @@ dependencies {
     // Serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2")
 
-    // Room Database (lưu trữ lịch sử dịch, tóm tắt)
-    val roomVersion = "2.6.1"
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    annotationProcessor("androidx.room:room-compiler:$roomVersion")
-
-    // WorkManager (tải model nền)
-    implementation("androidx.work:work-runtime-ktx:2.9.0")
-
-    // ONNX Runtime Mobile (Dịch thuật)
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.16.3")
-
-    // Google ML Kit (OCR offline)
-    implementation("com.google.mlkit:text-recognition:16.0.0")
-    implementation("com.google.mlkit:text-recognition-chinese:16.0.0")
-    implementation("com.google.mlkit:text-recognition-japanese:16.0.0")
-    implementation("com.google.mlkit:text-recognition-korean:16.0.0")
-    implementation("com.google.mlkit:text-recognition-devanagari:16.0.0")
-
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
-
-    // Hilt Dependency Injection (optional, dùng manual DI cũng được)
-    // implementation("com.google.dagger:hilt-android:2.48")
-    // kapt("com.google.dagger:hilt-compiler:2.48")
 
     // Testing
     testImplementation("junit:junit:4.13.2")
